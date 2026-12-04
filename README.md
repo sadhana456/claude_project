@@ -29,3 +29,9 @@ All text for the courses, lessons and feature list lives in `courses.py`. Change
 pytest            # checks pages, lesson counts, email links, no prices
 python freeze.py  # writes static site to build/ (for GitHub Pages)
 ```
+
+## Live site
+
+Every push to main runs the tests, builds the site and publishes it to GitHub Pages:
+https://sadhana456.github.io/techlab-claude-code/
+
