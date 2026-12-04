@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="band hero" id="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Learn Claude Code in live classes, from your first command to real projects</h1>
+        <p class="lead">TechLab teaches international students how to build software with Claude Code, the AI coding assistant. Classes are live, in simple English, one-to-one or in a small group, wherever you are in the world.</p>
+        <div class="cta">
+          <a class="btn" href="#courses">See the courses</a>
+          <a class="btn ghost" href="#contact">Ask a question</a>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact key"><b>10 years</b><span>of teaching experience</span></div>
+        <div class="fact"><b>Live</b><span>every class, never pre-recorded</span></div>
+        <div class="fact"><b>1-to-1</b><span>or small group, you choose</span></div>
+      </div>
+    </div>
+
+    <div class="term" role="img" aria-label="Example Claude Code session: a student asks Claude to build a portfolio website and Claude reads, edits and tests the files.">
+      <div class="term-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>student@laptop: ~/my-portfolio — claude</span></div>
+      <div class="term-body">
+        <div class="session">
+<p><span class="dim">$</span> claude</p>
+<p class="dim">Welcome to Claude Code. Type your request.</p>
+<p>&nbsp;</p>
+<p><span class="u">&gt;</span> Build me a portfolio website with my Python projects and a contact form</p>
+<p>&nbsp;</p>
+<p><span class="c">●</span> I'll plan this first, then build it step by step.</p>
+<p><span class="c">●</span> <span class="f">Read</span>(projects/README.md)</p>
+<p><span class="c">●</span> <span class="f">Write</span>(app.py) <span class="dim">· 48 lines</span></p>
+<p><span class="c">●</span> <span class="f">Write</span>(templates/index.html) <span class="dim">· 96 lines</span></p>
+<p><span class="c">●</span> <span class="f">Bash</span>(pytest)</p>
+<p>  <span class="ok">✓ 7 tests passed</span></p>
+<p>&nbsp;</p>
+<p><span class="c">●</span> Done. Your site is ready. Want me to publish it on GitHub Pages?</p>
+<p><span class="u">&gt;</span> <span class="cur" aria-hidden="true"></span></p>
+        </div>
+        <div class="side">
+          <h3>What you practise in this session</h3>
+          <ul class="steps">
+            <li><i>✓</i>Start Claude Code in a project</li>
+            <li><i>✓</i>Write a clear request</li>
+            <li><i>✓</i>Review the plan before it builds</li>
+            <li><i>✓</i>Check every file it changes</li>
+            <li><i>✓</i>Run tests to prove it works</li>
+            <li class="now"><i>→</i>Publish your project online</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band learn" id="learn">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Everything you will learn in Claude Code</h2>
+      <p class="lead">Seventeen skills across three levels. Each one is practised live on a real project, in Python or JavaScript.</p>
+    </div>
+    <div class="groups">
+      {% for g in groups %}
+      <div class="group">
+        <h3>{{ g.name }}<span class="lvl">{{ g.level }}</span></h3>
+        {% for title, desc in g["items"] %}
+        <div class="feature"><b>{{ title }}</b><p>{{ desc }}</p></div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band" id="courses">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Three live courses, one complete path</h2>
+      <p class="lead">Start where you are. Take one course, or all three from beginner to advanced. Prices depend on the course and on one-to-one or group, so just ask.</p>
+    </div>
+    <div class="cards">
+      {% for c in COURSES %}
+      <article class="card{% if c.featured %} mid{% endif %}">
+        <span class="num">{{ c.n }}</span>
+        <h3>{{ c.name }}</h3>
+        <div class="meta"><span>{{ c.who }}</span><span>{{ c.length }}</span><span>Live · 1-to-1 or Group</span></div>
+        <ul>{% for x in c.learn %}<li>{{ x }}</li>{% endfor %}</ul>
+        <p class="build">You build: {{ c.build }}</p>
+        <div class="btns">
+          <a class="btn" href="{{ url_for('course', slug=c.slug) }}">View course details</a>
+          <a class="btn ghost ask-price" data-course="{{ c.name }}" href="{{ build_mailto(c.name) }}">Ask for price</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="formats">
+      <div class="format">
+        <div class="people" aria-hidden="true"><svg viewBox="0 0 30 30"><circle cx="15" cy="10" r="6" fill="currentColor"/><path d="M4 28c0-7 5-11 11-11s11 4 11 11z" fill="currentColor"/></svg></div>
+        <h3>One-to-one</h3>
+        <p class="lead" style="font-size:16px">Just you and the teacher. Lessons follow your speed, your goals and your own project. Times are arranged around your time zone.</p>
+      </div>
+      <div class="format">
+        <div class="people" aria-hidden="true">{% for o in [1, 0.6, 0.35] %}<svg viewBox="0 0 30 30" opacity="{{ o }}"><circle cx="15" cy="10" r="6" fill="currentColor"/><path d="M4 28c0-7 5-11 11-11s11 4 11 11z" fill="currentColor"/></svg>{% endfor %}</div>
+        <h3>Small group</h3>
+        <p class="lead" style="font-size:16px">Learn live with other students from around the world. Build together, ask questions, and see how others solve the same problem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band why" id="why">
+  <div class="wrap">
+    <h2>Why learn with TechLab</h2>
+    <p class="lead" style="margin-top:14px">Made for students who are studying far from home and want a clear, practical way into AI-assisted coding.</p>
+    <div class="reasons">
+      <div class="reason"><h3>Almost 10 years of teaching</h3><p>A decade of explaining code to beginners, so nothing is too basic to ask.</p></div>
+      <div class="reason"><h3>Python and JavaScript</h3><p>Learn Claude Code with the two languages most used in universities and jobs.</p></div>
+      <div class="reason"><h3>Always live</h3><p>Real classes with a real teacher. You get answers in the moment, not weeks later.</p></div>
+      <div class="reason"><h3>Simple, clear English</h3><p>Short words, slow pace when you need it, and every new term explained.</p></div>
+      <div class="reason"><h3>You build real things</h3><p>Every course ends with a project you can show on your CV or to your university.</p></div>
+      <div class="reason"><h3>Any country, any time zone</h3><p>Classes are online and scheduled to fit where you live.</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

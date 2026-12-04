@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ c.name }} · TechLab{% endblock %}
+{% block content %}
+<section class="band" id="detail">
+  <div class="wrap">
+    <a class="back" href="{{ url_for('home', _anchor='courses') }}">← All courses</a>
+    <div class="d-head">
+      <div><h1>{{ c.name }}</h1><p class="lead">{{ c.intro }}</p></div>
+      <span class="num" aria-hidden="true">{{ c.n }}</span>
+    </div>
+    <div class="d-grid">
+      <div>
+        <h2 style="font-size:28px;margin-bottom:22px">{{ c.lessons|length }} live lessons</h2>
+        <ol class="lessons">
+          {% for l in c.lessons %}
+          <li class="lesson"><span class="ln">{{ loop.index }}</span><div>
+            <h3>{{ l.title }}</h3>
+            <p class="goal">{{ l.goal }}</p>
+            <ul class="topics">{% for k in l.topics %}<li>{{ k }}</li>{% endfor %}</ul>
+            <p class="practice"><b>Practice in class</b>{{ l.practice }}</p>
+          </div></li>
+          {% endfor %}
+        </ol>
+        <div class="final">
+          <span class="tag">Final project</span>
+          <h3 style="font-size:24px">{{ c.final.title }}</h3>
+          <p>{{ c.final.desc }}</p>
+          <ul>{% for x in c.final["items"] %}<li>{{ x }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+      <aside class="aside">
+        <div class="box yel">
+          <dl>
+            <dt>Level</dt><dd>{{ c.who }}</dd>
+            <dt>Length</dt><dd>{{ c.length }} + final project</dd>
+            <dt>Format</dt><dd>Live · 1-to-1 or Group, online</dd>
+            <dt>Languages</dt><dd>Python or JavaScript</dd>
+          </dl>
+          <a class="btn ask-price" data-course="{{ c.name }}" href="{{ build_mailto(c.name) }}">Ask for price</a>
+        </div>
+        <div class="box">
+          <dl><dt>Before you start</dt><dd>{{ c.need }}</dd><dt>After this course</dt><dd>{{ c.after }}</dd></dl>
+        </div>
+        <div class="others"><b>Other courses</b>
+          {% for o in others %}<a href="{{ url_for('course', slug=o.slug) }}"><span>{{ o.n }}. {{ o.name }}</span><span aria-hidden="true">→</span></a>{% endfor %}
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

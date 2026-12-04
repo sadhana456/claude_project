@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}TechLab Claude Code Classes{% endblock %}</title>
+<meta name="description" content="TechLab: live Claude Code classes for international students. One-to-one or group, beginner to advanced, with Python and JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="{{ url_for('home') }}" aria-label="TechLab home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#101418"/><path d="M12 7h8v2h-1.5v6l6 9.5c.8 1.3-.1 2.5-1.6 2.5H9.1c-1.5 0-2.4-1.2-1.6-2.5l6-9.5V9H12z" fill="#ffd84a"/><path d="M10 21h12l2 3.5c.3.5 0 .8-.5.8h-15c-.5 0-.8-.3-.5-.8z" fill="#fff" opacity=".85"/></svg>
+      TechLab
+    </a>
+    <div class="links">
+      <a href="{{ url_for('home', _anchor='learn') }}">What you learn</a>
+      <a href="{{ url_for('home', _anchor='courses') }}">Courses</a>
+      <a href="{{ url_for('home', _anchor='why') }}">Why TechLab</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn" href="#contact">Ask about courses</a>
+  </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<section class="band" id="contact">
+  <div class="wrap contact-box">
+    <div>
+      <h2>Ask about a course or a price</h2>
+      <p class="lead" style="margin-top:14px">Send an email and you will get a reply with prices, dates and the next free class times.</p>
+      <div class="mail">
+        <code id="email">{{ EMAIL }}</code>
+        <button class="btn" type="button" id="copy">Copy email</button>
+        <a class="btn ghost" href="mailto:{{ EMAIL }}?subject=Question%20about%20TechLab%20courses">Open email</a>
+      </div>
+      <p class="copied" id="copied" aria-live="polite"></p>
+    </div>
+    <div class="include">
+      <h3>To get a fast answer, tell us</h3>
+      <ol>
+        <li>Which course you want</li>
+        <li>One-to-one or group</li>
+        <li>Your country and time zone</li>
+        <li>How much coding you have done so far</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span>© 2026 TechLab · Live Claude Code classes</span>
+    <span>TechLab is an independent teacher and is not affiliated with Anthropic.</span>
+  </div>
+</footer>
+<script src="{{ url_for('static', filename='site.js') }}"></script>
+</body>
+</html>

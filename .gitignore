@@ -1,3 +1,7 @@
 ﻿.superpowers/
 node_modules/
+.venv/
+build/
+__pycache__/
+.pytest_cache/
 
