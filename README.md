@@ -1,4 +1,4 @@
-# TechLab — Claude Code Classes
+﻿# TechLab â€” Claude Code Classes
 
 Profile website for TechLab: live Claude Code courses for international students. Built with Python and Flask.
 
@@ -33,5 +33,5 @@ python freeze.py  # writes static site to build/ (for GitHub Pages)
 ## Live site
 
 Every push to main runs the tests, builds the site and publishes it to GitHub Pages:
-https://sadhana456.github.io/techlab-claude-code/
+https://sadhana456.github.io/claude_project/
 
