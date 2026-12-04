@@ -122,6 +122,45 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .copied{font-size:14px;color:var(--soft);min-height:1.4em;margin-top:8px}
 .include{background:var(--tint);border-radius:14px;padding:22px}
 .include ol{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
+.card .btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.card .btns .btn{margin:0}
+.card.mid .btn.ghost{background:transparent;color:#101418;border-color:#101418}
+/* course detail */
+#detail{padding-top:clamp(24px,3vw,40px)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-decoration:none;color:var(--soft)}
+.back:hover{color:var(--ink)}
+.d-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-bottom:28px;border-bottom:3px solid var(--ink);margin:10px 0 32px}
+.d-head .num{font-size:clamp(64px,9vw,112px)}
+.d-head .lead{margin-top:12px}
+.d-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+@media(max-width:900px){.d-grid{grid-template-columns:minmax(0,1fr)}.d-head{grid-template-columns:minmax(0,1fr)}.d-head .num{order:-1}}
+.lessons{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.lesson{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:24px 0;border-top:1px solid var(--line)}
+.lesson:first-child{border-top:0;padding-top:0}
+.ln{font-size:40px;font-weight:800;line-height:1;color:var(--slate)}
+.lesson h3{font-size:21px}
+.goal{color:var(--soft);margin-top:6px}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.topics li{background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.practice{margin-top:14px;padding:12px 16px;border-left:4px solid var(--yel);background:var(--tint);border-radius:0 10px 10px 0;font-size:15px}
+.practice b{display:block;font-size:13px;color:var(--soft)}
+@media(max-width:560px){.lesson{grid-template-columns:minmax(0,1fr);gap:6px}.ln{font-size:28px}}
+.aside{position:sticky;top:84px;display:grid;gap:16px}
+@media(max-width:900px){.aside{position:static}}
+.box{border:2px solid var(--ink);border-radius:16px;padding:22px;display:grid;gap:14px}
+.box.yel{background:var(--yel);border-color:var(--yel);color:#101418}
+.box.yel .btn{background:#101418;color:#fff;border-color:#101418}
+.box dl{margin:0;display:grid;gap:10px}
+.box dt{font-size:13px;font-weight:700;color:var(--soft)}
+.box.yel dt{color:#4a4310}
+.box dd{margin:0;font-weight:600}
+.final{margin-top:28px;background:#101418;color:#eef1f4;border-radius:16px;padding:26px}
+.final p{color:#c4ccd4;margin-top:8px}
+.final ul{margin:12px 0 0;padding-left:20px;color:#c4ccd4;display:grid;gap:4px}
+.final .tag{display:inline-block;background:#ffd84a;color:#101418;font-weight:800;font-size:13px;border-radius:6px;padding:2px 10px;margin-bottom:10px}
+.others{display:grid;gap:8px}
+.others a{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600;min-height:44px;align-items:center}
+.others a:hover{border-color:var(--ink)}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
@@ -143,7 +182,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </nav>
 
-<header class="band hero" id="hero">
+<section class="band" id="detail" hidden aria-live="polite"></section>
+
+<header class="band hero home" id="hero">
   <div class="wrap">
     <div class="hero-top">
       <div>
@@ -196,7 +237,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </header>
 
-<section class="band learn" id="learn">
+<section class="band learn home" id="learn">
   <div class="wrap">
     <div class="sec-head">
       <h2>Everything you will learn in Claude Code</h2>
@@ -206,7 +247,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band" id="courses">
+<section class="band home" id="courses">
   <div class="wrap">
     <div class="sec-head">
       <h2>Three live courses, one complete path</h2>
@@ -229,7 +270,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band why" id="why">
+<section class="band why home" id="why">
   <div class="wrap">
     <h2>Why learn with TechLab</h2>
     <p class="lead" style="margin-top:14px">Made for students who are studying far from home and want a clear, practical way into AI-assisted coding.</p>
@@ -301,9 +342,49 @@ const groups = [
     ['Scheduled tasks','Let Claude run jobs on a timetable, like a daily report.']]}
 ];
 const courses = [
-  {n:1, name:'Claude Code Basics', who:'Complete beginners', len:'About 6 lessons', learn:['Installing and starting Claude Code','Clear requests and reviewing changes','Commands, files and permissions'], build:'A small Python or JavaScript app, built with Claude'},
-  {n:2, name:'Building Real Projects', who:'Some coding experience', len:'About 8 lessons', learn:['Planning and CLAUDE.md','Git, GitHub and pull requests','Testing and debugging'], build:'Your own portfolio website, published online', mid:true},
-  {n:3, name:'Advanced & Automation', who:'Developers', len:'About 8 lessons', learn:['Hooks, skills and slash commands','MCP servers and subagents','The Agent SDK and scheduled tasks'], build:'A custom AI agent that automates a real task'}
+  {n:1, id:'course-basics', name:'Claude Code Basics', who:'Complete beginners', len:'6 lessons', learn:['Installing and starting Claude Code','Clear requests and reviewing changes','Commands, files and permissions'], build:'A small Python or JavaScript app, built with Claude',
+   intro:'Your first steps with Claude Code. You will install it, talk to it, and use it to read, change and run real code, safely and with full control.',
+   need:'A laptop (Windows, Mac or Linux), internet, and a Claude account. No coding experience needed.',
+   after:'You can start Claude Code in any project, ask for what you want clearly, check every change it makes, and build a small working program.',
+   lessons:[
+    {t:'Welcome and setup', g:'Install Claude Code and run your first session.', k:['What Claude Code is','The terminal in 15 minutes','Installing and signing in','Starting claude in a folder'], p:'Install Claude Code, open a sample project and ask Claude to explain what the project does.'},
+    {t:'Talking to Claude', g:'Write requests that get the result you want the first time.', k:['Clear, specific requests','Pointing at files with @','Improving a result step by step','Stopping and starting fresh'], p:'Ask Claude for a tip calculator in Python, then improve it three times with follow-up requests.'},
+    {t:'Reading and editing code', g:'Let Claude change code while you stay in control.', k:['How Claude reads a project','Reviewing a change before you accept','Saying no and asking again','Going back with rewind'], p:'Ask Claude to add a feature to a small app. Review the change, reject one part, and accept the rest.'},
+    {t:'Running commands', g:'Use Claude to run programs and fix what goes wrong.', k:['Running your code','Installing packages with pip or npm','Reading error messages','Asking Claude to fix an error'], p:'Run a script that has a missing package and a bug. Let Claude install the package and fix the bug.'},
+    {t:'Permissions and safety', g:'Decide what Claude may do alone and what needs your OK.', k:['Permission prompts','Plan mode and accept-edits mode','Allow and deny rules','Keeping passwords and keys private'], p:'Set rules so Claude can run tests freely but must ask before deleting any file.'},
+    {t:'Your editor and a mini project', g:'Use Claude Code in VS Code and build a complete small program.', k:['VS Code and JetBrains extensions','Seeing changes side by side','Putting it all together'], p:'Build a to-do list program in Python or JavaScript from an empty folder.'}
+   ],
+   final:{t:'To-do list app', d:'A working command-line app you build with Claude from scratch.', items:['Add, list and complete tasks','Tasks saved to a file','You can explain every part of the code']}},
+  {n:2, id:'course-projects', name:'Building Real Projects', who:'Some coding experience', len:'8 lessons', learn:['Planning and CLAUDE.md','Git, GitHub and pull requests','Testing and debugging'], build:'Your own portfolio website, published online', mid:true,
+   intro:'Work the way professional developers do: plan first, save every version with Git, test your code, and fix bugs step by step. You finish with a real website online.',
+   need:'Course 1, or basic Python or JavaScript and Claude Code already installed. A free GitHub account.',
+   after:'You can plan and build a full project with Claude, keep it in GitHub, prove it works with tests, and publish it for others to see.',
+   lessons:[
+    {t:'Project memory with CLAUDE.md', g:'Teach Claude about your project once, so it remembers every time.', k:['Creating CLAUDE.md with /init','Project rules and style','Personal and project memory','Keeping it short and useful'], p:'Write a CLAUDE.md for your portfolio project with its goals, tools and rules.'},
+    {t:'Plan before you build', g:'Agree a plan with Claude before it writes any code.', k:['Plan mode','Breaking big jobs into steps','Changing the plan','Approving and building'], p:'Plan your portfolio website with Claude: pages, sections and files, before any code is written.'},
+    {t:'Git basics with Claude', g:'Save every version of your work and go back when needed.', k:['What Git is and why','Commits with good messages','Branches for new features','Undoing a mistake'], p:'Turn your project into a Git repo and make five clear commits as you build.'},
+    {t:'GitHub and pull requests', g:'Share your code and review changes like a team.', k:['Pushing to GitHub','Opening a pull request','Reading a code review','The gh command-line tool'], p:'Push your project to GitHub and open a pull request for a new section of your site.'},
+    {t:'Testing your code', g:'Prove your code works, and keeps working.', k:['Why tests matter','pytest for Python, Jest for JavaScript','Writing the test first','Running tests after every change'], p:'Ask Claude to write tests for your contact form, watch one fail, then make it pass.'},
+    {t:'Debugging step by step', g:'Find the real cause of a bug instead of guessing.', k:['Reading stack traces','Reproducing the bug','Finding the cause with Claude','Checking the fix'], p:'Fix three planted bugs in a sample project, explaining the cause of each.'},
+    {t:'Slash commands and shortcuts', g:'Save time with built-in and your own commands.', k:['Useful built-in commands','Writing your own command','Sharing commands with a team','Keyboard shortcuts'], p:'Create a /check command that runs your tests and reviews your latest changes.'},
+    {t:'Publish your project', g:'Put your website online for anyone to visit.', k:['GitHub Pages','Final checks on phone and laptop','A good README','Showing it on your CV'], p:'Publish your portfolio website and share the link.'}
+   ],
+   final:{t:'Your portfolio website', d:'A personal website, planned, tested and published on GitHub Pages.', items:['Your projects and skills','Works on phone and laptop','Code on GitHub with clear history','Live link for your CV or applications']}},
+  {n:3, id:'course-advanced', name:'Advanced & Automation', who:'Developers', len:'8 lessons', learn:['Hooks, skills and slash commands','MCP servers and subagents','The Agent SDK and scheduled tasks'], build:'A custom AI agent that automates a real task',
+   intro:'Make Claude Code work for you automatically. Connect it to other tools, teach it your workflows, run it on a schedule, and build your own AI agent.',
+   need:'Course 2, or good Python or JavaScript, Git and GitHub. Comfortable with the terminal.',
+   after:'You can customise and automate Claude Code, connect it to outside tools, and build and run your own AI agents.',
+   lessons:[
+    {t:'Settings and configuration', g:'Set up Claude Code exactly the way you work.', k:['User, project and local settings','settings.json','Choosing models','Environment variables'], p:'Create shared project settings and private personal settings for the same project.'},
+    {t:'Hooks', g:'Run your own checks automatically while Claude works.', k:['Hook events','Formatting code after every edit','Blocking risky commands','Notifications when work is done'], p:'Add a hook that formats code after each edit and one that blocks deleting important folders.'},
+    {t:'Skills', g:'Teach Claude a repeatable way of working.', k:['What a skill is','Writing a SKILL.md','Scripts and files in a skill','When Claude uses a skill'], p:'Write a skill that turns your notes into a weekly study report in the same format every time.'},
+    {t:'MCP servers', g:'Connect Claude to other tools and data.', k:['What MCP is','Adding a server','GitHub, browser and database servers','Using MCP safely'], p:'Connect a browser server and let Claude test your website by clicking through it.'},
+    {t:'Subagents', g:'Split a big job among helper agents.', k:['What subagents are','Creating your own subagent','Working in parallel','When not to use them'], p:'Create a reviewer subagent that checks every change for bugs before you commit.'},
+    {t:'Running Claude without a chat', g:'Use Claude Code in scripts, CI and on a timetable.', k:['Headless mode with claude -p','GitHub Actions','Scheduled tasks','Reading results in your own code'], p:'Set up a GitHub Action where Claude reviews every new pull request.'},
+    {t:'The Claude Agent SDK', g:'Build your own AI agent app in Python or TypeScript.', k:['Agent SDK basics','Giving an agent tools','Controlling permissions','Handling results and errors'], p:'Build a small agent that reads a folder of files and writes a summary report.'},
+    {t:'Final project', g:'Design, build and run your own automation agent.', k:['Choosing a real problem','Planning the agent','Testing it','Showing your work'], p:'Build your final project and present it in class.'}
+   ],
+   final:{t:'Your own AI agent', d:'An agent that automates a real task from your study, work or life.', items:['Built with the Agent SDK or headless Claude Code','Uses at least one tool or MCP server','Tested and documented on GitHub','Presented live in class']}}
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function buildMailto(course){
@@ -320,8 +401,53 @@ document.getElementById('cards').innerHTML = courses.map(c =>
   '<div class="meta"><span>' + esc(c.who) + '</span><span>' + esc(c.len) + '</span><span>Live · 1-to-1 or Group</span></div>' +
   '<ul>' + c.learn.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
   '<p class="build">You build: ' + esc(c.build) + '</p>' +
-  '<a class="btn ask-price" data-course="' + esc(c.name) + '" href="' + esc(buildMailto(c.name)) + '">Ask for price</a></article>'
+  '<div class="btns"><a class="btn" href="#' + c.id + '">View course details</a>' +
+  '<a class="btn ghost ask-price" data-course="' + esc(c.name) + '" href="' + esc(buildMailto(c.name)) + '">Ask for price</a></div></article>'
 ).join('');
+const detail = document.getElementById('detail');
+const homeParts = [...document.querySelectorAll('.home')];
+function renderDetail(c){
+  const others = courses.filter(o => o !== c);
+  return '<div class="wrap"><a class="back" href="#courses">← All courses</a>' +
+  '<div class="d-head"><div><h1>' + esc(c.name) + '</h1><p class="lead">' + esc(c.intro) + '</p></div><span class="num" aria-hidden="true">' + c.n + '</span></div>' +
+  '<div class="d-grid"><div>' +
+    '<h2 style="font-size:28px;margin-bottom:22px">' + c.lessons.length + ' live lessons</h2>' +
+    '<ol class="lessons">' + c.lessons.map((l, i) =>
+      '<li class="lesson"><span class="ln">' + (i + 1) + '</span><div><h3>' + esc(l.t) + '</h3><p class="goal">' + esc(l.g) + '</p>' +
+      '<ul class="topics">' + l.k.map(k => '<li>' + esc(k) + '</li>').join('') + '</ul>' +
+      '<p class="practice"><b>Practice in class</b>' + esc(l.p) + '</p></div></li>').join('') + '</ol>' +
+    '<div class="final"><span class="tag">Final project</span><h3 style="font-size:24px">' + esc(c.final.t) + '</h3><p>' + esc(c.final.d) + '</p>' +
+    '<ul>' + c.final.items.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' +
+  '</div><aside class="aside">' +
+    '<div class="box yel"><dl><dt>Level</dt><dd>' + esc(c.who) + '</dd><dt>Length</dt><dd>' + esc(c.len) + ' + final project</dd><dt>Format</dt><dd>Live · 1-to-1 or Group, online</dd><dt>Languages</dt><dd>Python or JavaScript</dd></dl>' +
+    '<a class="btn ask-price" data-course="' + esc(c.name) + '" href="' + esc(buildMailto(c.name)) + '">Ask for price</a></div>' +
+    '<div class="box"><dl><dt>Before you start</dt><dd>' + esc(c.need) + '</dd><dt>After this course</dt><dd>' + esc(c.after) + '</dd></dl></div>' +
+    '<div class="others"><b>Other courses</b>' + others.map(o => '<a href="#' + o.id + '"><span>' + o.n + '. ' + esc(o.name) + '</span><span aria-hidden="true">→</span></a>').join('') + '</div>' +
+  '</aside></div></div>';
+}
+function route(){
+  const c = courses.find(x => '#' + x.id === location.hash);
+  if (c) {
+    detail.innerHTML = renderDetail(c);
+    detail.hidden = false;
+    homeParts.forEach(el => el.hidden = true);
+    document.title = c.name + ' · TechLab';
+    window.scrollTo(0, 0);
+  } else {
+    const wasDetail = !detail.hidden;
+    detail.hidden = true;
+    homeParts.forEach(el => el.hidden = false);
+    document.title = 'TechLab Claude Code Classes';
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView(); else if (wasDetail) window.scrollTo(0, 0);
+  }
+}
+window.addEventListener('hashchange', route);
+route();
+detail.addEventListener('click', e => {
+  const a = e.target.closest('.ask-price'); if (!a) return;
+  copied.textContent = 'If your email app did not open, write to ' + EMAIL + ' and name the course: ' + a.dataset.course + '.';
+});
 const copied = document.getElementById('copied');
 document.getElementById('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(EMAIL); copied.textContent = 'Email copied. Paste it into your email app.'; }
