@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechLab Claude Code Classes</title>
+<meta name="description" content="TechLab: live Claude Code classes for international students. One-to-one or group, beginner to advanced, with Python and JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: warm, clear, trustworthy, plain English for non-native readers
+   IDEA a lab bench: the real Claude Code terminal session students will learn to run
+   PICTURE a large terminal window showing Claude Code building a student's project, step by step
+   COLOUR white ground, ink #101418, one warm yellow slab #ffd84a for the key fact, slate support
+   TYPE Manrope 800 display + Manrope text; JetBrains Mono only inside the terminal
+   LAYOUT title across the top with the terminal full width beneath; phone: title, terminal, button */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#4a5562,#a7b1bc);--line:light-dark(#e2e6ea,#28313a);--tint:light-dark(#f3f5f7,#171d23);--yel:#ffd84a;--slate:light-dark(#334155,#94a3b8);--term:#0d1117;--termink:#e6edf3}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,58px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{font-size:18px;color:var(--soft);max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font:inherit;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.logo svg{width:32px;height:32px}
+.links{display:flex;gap:22px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.links a{text-decoration:none;color:var(--soft)}
+.links a:hover{color:var(--ink)}
+@media(max-width:720px){.links{display:none}}
+/* hero */
+.hero{padding-bottom:0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero-top .lead{margin-top:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.facts{display:grid;gap:10px}
+.fact{display:flex;gap:14px;align-items:baseline;padding:14px 18px;border:1px solid var(--line);border-radius:12px}
+.fact b{font-size:28px;font-weight:800;white-space:nowrap}
+.fact.key{background:var(--yel);border-color:var(--yel);color:#101418}
+.fact span{color:var(--soft)}
+.fact.key span{color:#3a3300}
+@media(max-width:860px){.hero-top{grid-template-columns:minmax(0,1fr)}}
+/* terminal */
+.term{margin-top:44px;background:var(--term);color:var(--termink);border-radius:16px 16px 0 0;box-shadow:0 -1px 0 #30363d inset;overflow:hidden;font:15px/1.7 "JetBrains Mono",ui-monospace,Consolas,monospace}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#161b22;border-bottom:1px solid #30363d;color:#8b949e;font-size:13px}
+.dot{width:12px;height:12px;border-radius:50%;background:#ff5f57}.dot:nth-child(2){background:#febc2e}.dot:nth-child(3){background:#28c840}
+.term-bar span{margin-left:10px}
+.term-body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.session{padding:22px 24px 28px;overflow-x:auto}
+.session p{white-space:pre-wrap;overflow-wrap:anywhere}
+.u{color:#ffd84a}.c{color:#d2a8ff}.ok{color:#56d364}.dim{color:#8b949e}.f{color:#79c0ff}
+.cur{display:inline-block;width:9px;height:18px;background:#e6edf3;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cur{animation:none}.btn:hover{transform:none}}
+.side{border-left:1px solid #30363d;padding:22px 24px;background:#0f141a}
+.side h3{font:600 13px/1.4 Manrope,sans-serif;color:#8b949e;margin-bottom:12px;letter-spacing:0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-family:Manrope,sans-serif;font-size:15px}
+.steps li{display:flex;gap:10px;align-items:flex-start}
+.steps i{flex:none;width:22px;height:22px;border-radius:6px;background:#1f6f3a;color:#c9ffd8;font-style:normal;font-size:13px;display:grid;place-items:center;margin-top:2px}
+.steps li.now i{background:#ffd84a;color:#101418}
+@media(max-width:760px){.term-body{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid #30363d}.session{font-size:13.5px;padding:18px 16px}}
+/* learn */
+.learn{background:var(--tint)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:36px}
+@media(max-width:760px){.sec-head{grid-template-columns:minmax(0,1fr);gap:12px}}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.groups{grid-template-columns:minmax(0,1fr)}}
+.group{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.group h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:14px}
+.lvl{font:600 13px Manrope,sans-serif;color:var(--soft);white-space:nowrap}
+.feature{padding:12px 0;border-top:1px solid var(--line)}
+.feature b{display:block;font-weight:700}
+.feature p{color:var(--soft);font-size:15px}
+/* courses */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;flex-direction:column;gap:14px;border:2px solid var(--ink);border-radius:16px;padding:24px}
+.card.mid{background:var(--yel);border-color:var(--yel);color:#101418}
+.card.mid .meta,.card.mid li{color:#2c2a1a}
+.card.mid .btn{background:#101418;color:#fff;border-color:#101418}
+.num{font-size:44px;font-weight:800;line-height:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--soft);font-weight:600}
+.meta span{white-space:nowrap}
+.card ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.card li{color:var(--soft)}
+.build{font-weight:600}
+.card .btn{margin-top:auto;align-self:flex-start}
+/* format */
+.formats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+@media(max-width:700px){.formats{grid-template-columns:minmax(0,1fr)}}
+.format{border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:8px}
+.people{display:flex;gap:6px;margin-bottom:6px}
+.people svg{width:30px;height:30px}
+/* why */
+.why{background:#101418;color:#eef1f4}
+.why .lead{color:#a7b1bc}
+.reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;margin-top:36px}
+@media(max-width:900px){.reasons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.reasons{grid-template-columns:minmax(0,1fr)}}
+.reason{border-top:3px solid #ffd84a;padding-top:14px}
+.reason p{color:#a7b1bc;margin-top:6px}
+/* contact */
+.contact-box{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:800px){.contact-box{grid-template-columns:minmax(0,1fr)}}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px;padding:16px 18px;border:2px solid var(--ink);border-radius:14px}
+.mail code{font:700 clamp(17px,2.4vw,22px) Manrope,sans-serif;overflow-wrap:anywhere;flex:1 1 220px}
+.copied{font-size:14px;color:var(--soft);min-height:1.4em;margin-top:8px}
+.include{background:var(--tint);border-radius:14px;padding:22px}
+.include ol{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#hero" aria-label="TechLab home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#101418"/><path d="M12 7h8v2h-1.5v6l6 9.5c.8 1.3-.1 2.5-1.6 2.5H9.1c-1.5 0-2.4-1.2-1.6-2.5l6-9.5V9H12z" fill="#ffd84a"/><path d="M10 21h12l2 3.5c.3.5 0 .8-.5.8h-15c-.5 0-.8-.3-.5-.8z" fill="#fff" opacity=".85"/></svg>
+      TechLab
+    </a>
+    <div class="links">
+      <a href="#learn">What you learn</a>
+      <a href="#courses">Courses</a>
+      <a href="#why">Why TechLab</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn" href="#contact">Ask about courses</a>
+  </div>
+</nav>
+
+<header class="band hero" id="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Learn Claude Code in live classes, from your first command to real projects</h1>
+        <p class="lead">TechLab teaches international students how to build software with Claude Code, the AI coding assistant. Classes are live, in simple English, one-to-one or in a small group, wherever you are in the world.</p>
+        <div class="cta">
+          <a class="btn" href="#courses">See the courses</a>
+          <a class="btn ghost" href="#contact">Ask a question</a>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact key"><b>10 years</b><span>of teaching experience</span></div>
+        <div class="fact"><b>Live</b><span>every class, never pre-recorded</span></div>
+        <div class="fact"><b>1-to-1</b><span>or small group, you choose</span></div>
+      </div>
+    </div>
+
+    <div class="term" role="img" aria-label="Example Claude Code session: a student asks Claude to build a portfolio website and Claude reads, edits and tests the files.">
+      <div class="term-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>student@laptop: ~/my-portfolio — claude</span></div>
+      <div class="term-body">
+        <div class="session">
+<p><span class="dim">$</span> claude</p>
+<p class="dim">Welcome to Claude Code. Type your request.</p>
+<p>&nbsp;</p>
+<p><span class="u">&gt;</span> Build me a portfolio website with my Python projects and a contact form</p>
+<p>&nbsp;</p>
+<p><span class="c">●</span> I'll plan this first, then build it step by step.</p>
+<p><span class="c">●</span> <span class="f">Read</span>(projects/README.md)</p>
+<p><span class="c">●</span> <span class="f">Write</span>(index.html) <span class="dim">· 142 lines</span></p>
+<p><span class="c">●</span> <span class="f">Write</span>(styles.css) <span class="dim">· 96 lines</span></p>
+<p><span class="c">●</span> <span class="f">Bash</span>(npm test)</p>
+<p>  <span class="ok">✓ 6 tests passed</span></p>
+<p>&nbsp;</p>
+<p><span class="c">●</span> Done. Your site is ready. Want me to publish it on GitHub Pages?</p>
+<p><span class="u">&gt;</span> <span class="cur" aria-hidden="true"></span></p>
+        </div>
+        <div class="side">
+          <h3>What you practise in this session</h3>
+          <ul class="steps">
+            <li><i>✓</i>Start Claude Code in a project</li>
+            <li><i>✓</i>Write a clear request</li>
+            <li><i>✓</i>Review the plan before it builds</li>
+            <li><i>✓</i>Check every file it changes</li>
+            <li><i>✓</i>Run tests to prove it works</li>
+            <li class="now"><i>→</i>Publish your project online</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band learn" id="learn">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Everything you will learn in Claude Code</h2>
+      <p class="lead">Seventeen skills across three levels. Each one is practised live on a real project, in Python or JavaScript.</p>
+    </div>
+    <div class="groups" id="groups"></div>
+  </div>
+</section>
+
+<section class="band" id="courses">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Three live courses, one complete path</h2>
+      <p class="lead">Start where you are. Take one course, or all three from beginner to advanced. Prices depend on the course and on one-to-one or group, so just ask.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+
+    <div class="formats">
+      <div class="format">
+        <div class="people" aria-hidden="true"><svg viewBox="0 0 30 30"><circle cx="15" cy="10" r="6" fill="currentColor"/><path d="M4 28c0-7 5-11 11-11s11 4 11 11z" fill="currentColor"/></svg></div>
+        <h3>One-to-one</h3>
+        <p class="lead" style="font-size:16px">Just you and the teacher. Lessons follow your speed, your goals and your own project. Times are arranged around your time zone.</p>
+      </div>
+      <div class="format">
+        <div class="people" aria-hidden="true"><svg viewBox="0 0 30 30"><circle cx="15" cy="10" r="6" fill="currentColor"/><path d="M4 28c0-7 5-11 11-11s11 4 11 11z" fill="currentColor"/></svg><svg viewBox="0 0 30 30" opacity=".6"><circle cx="15" cy="10" r="6" fill="currentColor"/><path d="M4 28c0-7 5-11 11-11s11 4 11 11z" fill="currentColor"/></svg><svg viewBox="0 0 30 30" opacity=".35"><circle cx="15" cy="10" r="6" fill="currentColor"/><path d="M4 28c0-7 5-11 11-11s11 4 11 11z" fill="currentColor"/></svg></div>
+        <h3>Small group</h3>
+        <p class="lead" style="font-size:16px">Learn live with other students from around the world. Build together, ask questions, and see how others solve the same problem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band why" id="why">
+  <div class="wrap">
+    <h2>Why learn with TechLab</h2>
+    <p class="lead" style="margin-top:14px">Made for students who are studying far from home and want a clear, practical way into AI-assisted coding.</p>
+    <div class="reasons">
+      <div class="reason"><h3>Almost 10 years of teaching</h3><p>A decade of explaining code to beginners, so nothing is too basic to ask.</p></div>
+      <div class="reason"><h3>Python and JavaScript</h3><p>Learn Claude Code with the two languages most used in universities and jobs.</p></div>
+      <div class="reason"><h3>Always live</h3><p>Real classes with a real teacher. You get answers in the moment, not weeks later.</p></div>
+      <div class="reason"><h3>Simple, clear English</h3><p>Short words, slow pace when you need it, and every new term explained.</p></div>
+      <div class="reason"><h3>You build real things</h3><p>Every course ends with a project you can show on your CV or to your university.</p></div>
+      <div class="reason"><h3>Any country, any time zone</h3><p>Classes are online and scheduled to fit where you live.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap contact-box">
+    <div>
+      <h2>Ask about a course or a price</h2>
+      <p class="lead" style="margin-top:14px">Send an email and you will get a reply with prices, dates and the next free class times.</p>
+      <div class="mail">
+        <code id="email">techlab.classes@gmail.com</code>
+        <button class="btn" type="button" id="copy">Copy email</button>
+        <a class="btn ghost" href="mailto:techlab.classes@gmail.com?subject=Question%20about%20TechLab%20courses">Open email</a>
+      </div>
+      <p class="copied" id="copied" aria-live="polite"></p>
+    </div>
+    <div class="include">
+      <h3>To get a fast answer, tell us</h3>
+      <ol>
+        <li>Which course you want</li>
+        <li>One-to-one or group</li>
+        <li>Your country and time zone</li>
+        <li>How much coding you have done so far</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span>© 2026 TechLab · Live Claude Code classes</span>
+    <span>TechLab is an independent teacher and is not affiliated with Anthropic.</span>
+  </div>
+</footer>
+
+<script>
+{
+const EMAIL = 'techlab.classes@gmail.com';
+const groups = [
+  {name:'Basics', lvl:'Course 1', items:[
+    ['Install and first session','Set up Claude Code on Windows, Mac or Linux and start your first chat in a project.'],
+    ['Writing good requests','Ask clearly so Claude understands exactly what you want.'],
+    ['Reading and editing files','Let Claude explain code and make safe changes you can review.'],
+    ['Running commands','Run programs, install packages and see the results.'],
+    ['Permissions and safety','Choose what Claude may do alone and what needs your OK.'],
+    ['IDE integration','Use Claude Code inside VS Code or JetBrains.']]},
+  {name:'Real projects', lvl:'Course 2', items:[
+    ['CLAUDE.md and memory','Give Claude lasting notes about your project and your style.'],
+    ['Planning before building','Agree a plan first so big jobs go the right way.'],
+    ['Git and GitHub','Save versions, open pull requests and share your work.'],
+    ['Testing and debugging','Find bugs step by step and prove the fix works.'],
+    ['Slash commands','Shortcuts like /init and /review for everyday jobs.']]},
+  {name:'Advanced', lvl:'Course 3', items:[
+    ['Hooks','Run your own checks automatically, for example before every edit.'],
+    ['Skills','Teach Claude a repeatable way of working, saved as a file.'],
+    ['MCP servers','Connect Claude to tools like GitHub, databases and browsers.'],
+    ['Subagents','Split a big job among helper agents that work in parallel.'],
+    ['Agent SDK','Build your own AI agent app in Python or JavaScript.'],
+    ['Scheduled tasks','Let Claude run jobs on a timetable, like a daily report.']]}
+];
+const courses = [
+  {n:1, name:'Claude Code Basics', who:'Complete beginners', len:'About 6 lessons', learn:['Installing and starting Claude Code','Clear requests and reviewing changes','Commands, files and permissions'], build:'A small Python or JavaScript app, built with Claude'},
+  {n:2, name:'Building Real Projects', who:'Some coding experience', len:'About 8 lessons', learn:['Planning and CLAUDE.md','Git, GitHub and pull requests','Testing and debugging'], build:'Your own portfolio website, published online', mid:true},
+  {n:3, name:'Advanced & Automation', who:'Developers', len:'About 8 lessons', learn:['Hooks, skills and slash commands','MCP servers and subagents','The Agent SDK and scheduled tasks'], build:'A custom AI agent that automates a real task'}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function buildMailto(course){
+  const subject = 'Price enquiry: ' + course;
+  const body = 'Hello TechLab,\n\nI would like to know the price for "' + course + '".\n\n1-to-1 or Group: \nYour country / time zone: \nMy coding experience so far: \n\nThank you!';
+  return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+document.getElementById('groups').innerHTML = groups.map(g =>
+  '<div class="group"><h3>' + esc(g.name) + '<span class="lvl">' + esc(g.lvl) + '</span></h3>' +
+  g.items.map(([t,d]) => '<div class="feature"><b>' + esc(t) + '</b><p>' + esc(d) + '</p></div>').join('') + '</div>'
+).join('');
+document.getElementById('cards').innerHTML = courses.map(c =>
+  '<article class="card' + (c.mid ? ' mid' : '') + '"><span class="num">' + c.n + '</span><h3>' + esc(c.name) + '</h3>' +
+  '<div class="meta"><span>' + esc(c.who) + '</span><span>' + esc(c.len) + '</span><span>Live · 1-to-1 or Group</span></div>' +
+  '<ul>' + c.learn.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+  '<p class="build">You build: ' + esc(c.build) + '</p>' +
+  '<a class="btn ask-price" data-course="' + esc(c.name) + '" href="' + esc(buildMailto(c.name)) + '">Ask for price</a></article>'
+).join('');
+const copied = document.getElementById('copied');
+document.getElementById('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(EMAIL); copied.textContent = 'Email copied. Paste it into your email app.'; }
+  catch (e) { copied.textContent = 'Copy did not work here. The address is: ' + EMAIL; }
+});
+document.getElementById('cards').addEventListener('click', e => {
+  const a = e.target.closest('.ask-price'); if (!a) return;
+  copied.textContent = 'If your email app did not open, write to ' + EMAIL + ' and name the course: ' + a.dataset.course + '.';
+});
+}
+</script>
+</body>
+</html>
